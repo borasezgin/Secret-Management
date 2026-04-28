@@ -1,0 +1,202 @@
+{
+  "50fe896c9585f60a405fd3c2a7da9bee": {
+    "risk": "medium",
+    "confidence": 0.7,
+    "explanation": {
+      "why_risky": "The presence of an API key in the 'new_key' file indicates that sensitive credentials are being stored in a potentially insecure manner. Given that this file is likely part of a configuration or deployment process, exposing this key could allow unauthorized access to the associated API services, leading to data breaches or service disruptions. The partial value '1tUm63****' suggests that the key is valid and could be exploited if the full key is obtained.",
+      "exploit_scenario": "An attacker with access to the repository could clone it and extract the API key from the 'new_key' file. If the API key is valid, the attacker could use it to make unauthorized requests to the API, potentially accessing sensitive data or performing actions that could compromise the integrity of the application. This could lead to data theft, service abuse, or further attacks on the infrastructure.",
+      "fix": "Immediately remove the API key from the 'new_key' file and replace it with a placeholder. Implement environment variable management or a secrets management tool (like HashiCorp Vault or AWS Secrets Manager) to securely store and access sensitive credentials. Additionally, rotate the API key to invalidate the exposed one and ensure that it is not hardcoded in any files."
+    }
+  },
+  "81e0aea145138311f7f4341c4c0bda9a": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "74faf7a9cf558e1e2c16194f7adda4e4": {
+    "explanation": {
+      "why_risky": "The presence of an AWS access token (AKIAQY****) in the 'new_key' file indicates that sensitive credentials are exposed. This file could be part of a configuration or deployment script, which increases the risk of unauthorized access to AWS resources. If this file is committed to a public repository or accessed by unauthorized users, it could lead to significant security breaches, including data exfiltration or resource manipulation.",
+      "exploit_scenario": "An attacker could clone the repository containing the 'new_key' file and extract the AWS access token. With this token, they could authenticate to AWS services, potentially gaining access to sensitive data, launching malicious resources, or incurring unexpected costs by provisioning additional services. This attack could escalate if the token has broad permissions, leading to a full compromise of the AWS account.",
+      "fix": "Immediately revoke the exposed AWS access token to prevent unauthorized access. Then, remove the token from the 'new_key' file and implement environment variable management or AWS Secrets Manager to securely store and access sensitive credentials. Ensure that sensitive files are excluded from version control by adding them to .gitignore and conduct a thorough audit of the repository for any other exposed credentials."
+    }
+  },
+  "rule::aws-access-token": {
+    "why_risky": "The presence of an AWS access token (AKIAQY****) in the 'new_key' file indicates that sensitive credentials are exposed. This file could be part of a configuration or deployment script, which increases the risk of unauthorized access to AWS resources. If this file is committed to a public repository or accessed by unauthorized users, it could lead to significant security breaches, including data exfiltration or resource manipulation.",
+    "exploit_scenario": "An attacker could clone the repository containing the 'new_key' file and extract the AWS access token. With this token, they could authenticate to AWS services, potentially gaining access to sensitive data, launching malicious resources, or incurring unexpected costs by provisioning additional services. This attack could escalate if the token has broad permissions, leading to a full compromise of the AWS account.",
+    "fix": "Immediately revoke the exposed AWS access token to prevent unauthorized access. Then, remove the token from the 'new_key' file and implement environment variable management or AWS Secrets Manager to securely store and access sensitive credentials. Ensure that sensitive files are excluded from version control by adding them to .gitignore and conduct a thorough audit of the repository for any other exposed credentials."
+  },
+  "rule::generic-api-key": {
+    "why_risky": "The presence of an API key in the 'new_key' file indicates that sensitive credentials are being stored in a potentially insecure manner. Given that this file is likely part of a configuration or deployment process, exposing this key could allow unauthorized access to the associated API services, leading to data breaches or service disruptions. The partial value '1tUm63****' suggests that the key is valid and could be exploited if the full key is obtained.",
+    "exploit_scenario": "An attacker with access to the repository could clone it and extract the API key from the 'new_key' file. If the API key is valid, the attacker could use it to make unauthorized requests to the API, potentially accessing sensitive data or performing actions that could compromise the integrity of the application. This could lead to data theft, service abuse, or further attacks on the infrastructure.",
+    "fix": "Immediately remove the API key from the 'new_key' file and replace it with a placeholder. Implement environment variable management or a secrets management tool (like HashiCorp Vault or AWS Secrets Manager) to securely store and access sensitive credentials. Additionally, rotate the API key to invalidate the exposed one and ensure that it is not hardcoded in any files."
+  },
+  "421a822364ebdbd4b1d3a776c58e69d8": {
+    "explanation": {
+      "why_risky": "The presence of a private key in the 'keys' file indicates a potential exposure of sensitive cryptographic material. Given that this file is named 'keys', it suggests that it may contain multiple keys or credentials, increasing the risk of unauthorized access to systems or data. If this private key is associated with a production environment, the risk is significantly amplified, as it could allow attackers to impersonate services or users, leading to data breaches or service disruptions.",
+      "exploit_scenario": "An attacker who gains access to the repository containing the 'keys' file could extract the private key. They could then use this key to authenticate against services that rely on it, potentially gaining unauthorized access to sensitive data or systems. For example, if this key is used for SSH access to a production server, the attacker could execute arbitrary commands, exfiltrate data, or deploy malicious code.",
+      "fix": "Immediately remove the private key from the 'keys' file and rotate the key if it has been compromised. Implement a .gitignore file to prevent the 'keys' file from being tracked by Git in the future. Additionally, consider using a secrets management tool (like HashiCorp Vault or AWS Secrets Manager) to securely store and manage sensitive keys and credentials."
+    }
+  },
+  "rule::private-key": {
+    "why_risky": "The presence of a private key in the 'keys' file indicates a potential exposure of sensitive cryptographic material. Given that this file is named 'keys', it suggests that it may contain multiple keys or credentials, increasing the risk of unauthorized access to systems or data. If this private key is associated with a production environment, the risk is significantly amplified, as it could allow attackers to impersonate services or users, leading to data breaches or service disruptions.",
+    "exploit_scenario": "An attacker who gains access to the repository containing the 'keys' file could extract the private key. They could then use this key to authenticate against services that rely on it, potentially gaining unauthorized access to sensitive data or systems. For example, if this key is used for SSH access to a production server, the attacker could execute arbitrary commands, exfiltrate data, or deploy malicious code.",
+    "fix": "Immediately remove the private key from the 'keys' file and rotate the key if it has been compromised. Implement a .gitignore file to prevent the 'keys' file from being tracked by Git in the future. Additionally, consider using a secrets management tool (like HashiCorp Vault or AWS Secrets Manager) to securely store and manage sensitive keys and credentials."
+  },
+  "80cd8c3fe89cddfa112474afd05b6ca8": {
+    "explanation": {
+      "why_risky": "The presence of an AWS access key (AKIAQYLPMN5HHHFPZAM2...) in the 'new_key' file indicates that sensitive credentials are exposed. This is particularly risky as it allows unauthorized access to AWS resources, potentially leading to data breaches, resource manipulation, or financial loss. Given that the file is named 'new_key', it suggests that this may be a configuration or deployment file, which could be used in production environments, amplifying the risk of exploitation.",
+      "exploit_scenario": "An attacker who gains access to the 'new_key' file can utilize the exposed AWS access key to authenticate against AWS services. This could allow them to perform actions such as launching EC2 instances, accessing S3 buckets, or modifying IAM roles. If the key has sufficient permissions, the attacker could escalate privileges, exfiltrate sensitive data, or disrupt services, leading to significant operational and reputational damage.",
+      "fix": "Immediately revoke the exposed AWS access key to prevent unauthorized access. Then, remove the key from the 'new_key' file and ensure that sensitive credentials are not hardcoded in files. Instead, implement a secure secrets management solution, such as AWS Secrets Manager or AWS Systems Manager Parameter Store, to manage and retrieve sensitive information securely during application runtime."
+    }
+  },
+  "rule::AWS": {
+    "why_risky": "The presence of an AWS access key (AKIAQYLPMN5HHHFPZAM2...) in the 'new_key' file indicates that sensitive credentials are exposed. This is particularly risky as it allows unauthorized access to AWS resources, potentially leading to data breaches, resource manipulation, or financial loss. Given that the file is named 'new_key', it suggests that this may be a configuration or deployment file, which could be used in production environments, amplifying the risk of exploitation.",
+    "exploit_scenario": "An attacker who gains access to the 'new_key' file can utilize the exposed AWS access key to authenticate against AWS services. This could allow them to perform actions such as launching EC2 instances, accessing S3 buckets, or modifying IAM roles. If the key has sufficient permissions, the attacker could escalate privileges, exfiltrate sensitive data, or disrupt services, leading to significant operational and reputational damage.",
+    "fix": "Immediately revoke the exposed AWS access key to prevent unauthorized access. Then, remove the key from the 'new_key' file and ensure that sensitive credentials are not hardcoded in files. Instead, implement a secure secrets management solution, such as AWS Secrets Manager or AWS Systems Manager Parameter Store, to manage and retrieve sensitive information securely during application runtime."
+  },
+  "071e806526dc67d31e9c0b0bf2a0f5c5": {
+    "explanation": {
+      "why_risky": "The finding indicates that a private key, specifically an OpenSSH private key, is present in the 'keys' file. This is highly risky as it can allow unauthorized access to systems or services that rely on this key for authentication. If an attacker gains access to this private key, they could potentially log into servers or services where this key is authorized, leading to data breaches or service disruptions. The absence of a specified line number suggests that the key may be embedded within a larger configuration or data context, making it harder to detect and mitigate.",
+      "exploit_scenario": "An attacker who gains access to the repository containing the 'keys' file can extract the OpenSSH private key. They could then use this key to authenticate to any server or service where the corresponding public key is authorized. For instance, if the key is associated with a production server, the attacker could gain full control over that server, exfiltrate sensitive data, or deploy malicious software, resulting in significant operational and reputational damage.",
+      "fix": "Immediately remove the private key from the 'keys' file and any related version control history. Replace the compromised key with a new key pair, ensuring that the new public key is deployed to all authorized systems. Implement a secret management solution to securely store sensitive keys and credentials, and enforce strict access controls to prevent unauthorized access to sensitive files in the future."
+    }
+  },
+  "rule::PrivateKey": {
+    "why_risky": "The finding indicates that a private key, specifically an OpenSSH private key, is present in the 'keys' file. This is highly risky as it can allow unauthorized access to systems or services that rely on this key for authentication. If an attacker gains access to this private key, they could potentially log into servers or services where this key is authorized, leading to data breaches or service disruptions. The absence of a specified line number suggests that the key may be embedded within a larger configuration or data context, making it harder to detect and mitigate.",
+    "exploit_scenario": "An attacker who gains access to the repository containing the 'keys' file can extract the OpenSSH private key. They could then use this key to authenticate to any server or service where the corresponding public key is authorized. For instance, if the key is associated with a production server, the attacker could gain full control over that server, exfiltrate sensitive data, or deploy malicious software, resulting in significant operational and reputational damage.",
+    "fix": "Immediately remove the private key from the 'keys' file and any related version control history. Replace the compromised key with a new key pair, ensuring that the new public key is deployed to all authorized systems. Implement a secret management solution to securely store sensitive keys and credentials, and enforce strict access controls to prevent unauthorized access to sensitive files in the future."
+  },
+  "25f1ce3c42b2ee3c340a6047a0ae0b2d": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "6038e0ab041d0cc431bb2c79e98bcfae": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "a60fd0c2ac0e962f6327ab9ed6799876": {
+    "risk": "low",
+    "confidence": 0.8,
+    "explanation": {
+      "why_risky": "The presence of a JWT (JSON Web Token) in the test file 'app.guard.spec.ts' indicates that sensitive information, such as authentication tokens, is being exposed in the source code. Since this file is part of the frontend application, it could potentially be included in version control and exposed publicly if the repository is not properly secured. This could lead to unauthorized access to user accounts or sensitive application data, especially if the token is valid and has not expired.",
+      "exploit_scenario": "An attacker could clone the repository and access the test file, extracting the JWT. If the token is valid, they could use it to impersonate a legitimate user, gaining unauthorized access to the application and its resources. This could lead to data breaches, session hijacking, or other malicious activities.",
+      "fix": "Remove the hardcoded JWT from 'app.guard.spec.ts' and replace it with a mock or stub that does not contain sensitive information. Ensure that any test cases that require authentication use a secure method to generate temporary tokens or mock authentication mechanisms that do not expose real tokens."
+    }
+  },
+  "98c8f04990f1ec146fc373268a1d43c0": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "c83a12807f02763c13540405d0824746": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "949121bfc2bcf7d24a29c5e9125350b3": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "17dfcfdc0e103d2d72a13648a2c16202": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "20fea8ec90962684dd0e5bcf2866ce71": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "772990147ab8a74d3da7f882811beac5": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "a75f73163579d7179420ab03e528b980": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "f81b03f9255a2b1004bf2e66cb741335": {
+    "risk": "medium",
+    "confidence": 0.7,
+    "explanation": {
+      "why_risky": "The finding indicates that a password is being stored in plaintext within a Terraform configuration file (terraform/azure/sql.tf) used for provisioning Azure SQL resources. This is risky because sensitive information, such as database credentials, can be exposed to unauthorized users if the repository is compromised or if the file is shared inadvertently. Additionally, the presence of a password in a version-controlled file increases the risk of it being leaked through code review processes or public repositories.",
+      "exploit_scenario": "An attacker gains access to the version control system where the Terraform configuration files are stored. By examining the terraform/azure/sql.tf file, they discover the hardcoded password. With this password, the attacker can authenticate to the Azure SQL database, potentially leading to data exfiltration, unauthorized data manipulation, or further lateral movement within the Azure environment.",
+      "fix": "Replace the hardcoded password with a reference to a secure secret management solution, such as Azure Key Vault. For example, instead of using 'Aa123****', modify the Terraform configuration to retrieve the password from Azure Key Vault using the appropriate data source or resource block. Ensure that the Key Vault access policies are configured to allow only necessary identities to access the secrets."
+    }
+  },
+  "0d62be37e8f4e4f88acd65f1708353c0": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "fbf351285019afe3b438d1c29607c17c": {
+    "risk": "low",
+    "confidence": 0.8
+  },
+  "rule::hashicorp-tf-password": {
+    "why_risky": "The finding indicates that a password is being stored in plaintext within a Terraform configuration file (terraform/azure/sql.tf) used for provisioning Azure SQL resources. This is risky because sensitive information, such as database credentials, can be exposed to unauthorized users if the repository is compromised or if the file is shared inadvertently. Additionally, the presence of a password in a version-controlled file increases the risk of it being leaked through code review processes or public repositories.",
+    "exploit_scenario": "An attacker gains access to the version control system where the Terraform configuration files are stored. By examining the terraform/azure/sql.tf file, they discover the hardcoded password. With this password, the attacker can authenticate to the Azure SQL database, potentially leading to data exfiltration, unauthorized data manipulation, or further lateral movement within the Azure environment.",
+    "fix": "Replace the hardcoded password with a reference to a secure secret management solution, such as Azure Key Vault. For example, instead of using 'Aa123****', modify the Terraform configuration to retrieve the password from Azure Key Vault using the appropriate data source or resource block. Ensure that the Key Vault access policies are configured to allow only necessary identities to access the secrets."
+  },
+  "rule::jwt": {
+    "why_risky": "The presence of a JWT (JSON Web Token) in the test file 'app.guard.spec.ts' indicates that sensitive information, such as authentication tokens, is being exposed in the source code. Since this file is part of the frontend application, it could potentially be included in version control and exposed publicly if the repository is not properly secured. This could lead to unauthorized access to user accounts or sensitive application data, especially if the token is valid and has not expired.",
+    "exploit_scenario": "An attacker could clone the repository and access the test file, extracting the JWT. If the token is valid, they could use it to impersonate a legitimate user, gaining unauthorized access to the application and its resources. This could lead to data breaches, session hijacking, or other malicious activities.",
+    "fix": "Remove the hardcoded JWT from 'app.guard.spec.ts' and replace it with a mock or stub that does not contain sensitive information. Ensure that any test cases that require authentication use a secure method to generate temporary tokens or mock authentication mechanisms that do not expose real tokens."
+  },
+  "779eacb669fae0c8c2ebf9f112f53d75": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "bf826dbbc38e70377622039603cf8758": {
+    "risk": "medium",
+    "confidence": 0.7,
+    "explanation": {
+      "why_risky": "The presence of a sensitive value (partially visible as 'k8svau****') in the Kubernetes deployment file 'scenarios/hunger-check/deployment.yaml' indicates that a secret is being exposed in a configuration file. This is particularly risky because deployment files are often stored in version control systems, making them accessible to anyone with access to the repository. If an attacker gains access to this repository, they could easily extract the full secret, which may grant them unauthorized access to critical resources or services within the Kubernetes cluster.",
+      "exploit_scenario": "An attacker with access to the version control system could clone the repository containing 'scenarios/hunger-check/deployment.yaml'. They would then be able to view the sensitive value (even in its partial form) and use techniques such as brute-forcing or social engineering to discover the full secret. Once the secret is compromised, the attacker could potentially access the Kubernetes cluster, manipulate resources, or exfiltrate sensitive data, leading to a significant security breach.",
+      "fix": "Remove the sensitive value from 'scenarios/hunger-check/deployment.yaml' and store it securely using Kubernetes Secrets. Update the deployment configuration to reference the secret instead of hardcoding it directly in the YAML file. For example, create a Kubernetes Secret using 'kubectl create secret' and then modify the deployment to use 'envFrom' or 'env' to reference the secret, ensuring that sensitive information is not exposed in the deployment files."
+    }
+  },
+  "bca45c60d04d6ef4e201a035dea51957": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "8843e4ac5208824a053fc26826cb7c47": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "cceac5a1ac5a572022f8e04df59a0723": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "90b303f43882a10b7f2296952f60d4d0": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "121462ba657ae08046855f8bf5a5808c": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "2b4ed766c63321ecbee2bdab5dee9f4d": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "d360fd8d405510319188864e050bc4ba": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "ac547e4f2fc8da0f75f6f93712ee4af8": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "cf470660d400efcbc787b05188011838": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "a768255f4d7ed3f615afd63886effa8f": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "b8fd819ee5665153d047d6b209b84622": {
+    "risk": "medium",
+    "confidence": 0.7
+  },
+  "rule::kubernetes-secret-yaml": {
+    "why_risky": "The presence of a sensitive value (partially visible as 'k8svau****') in the Kubernetes deployment file 'scenarios/hunger-check/deployment.yaml' indicates that a secret is being exposed in a configuration file. This is particularly risky because deployment files are often stored in version control systems, making them accessible to anyone with access to the repository. If an attacker gains access to this repository, they could easily extract the full secret, which may grant them unauthorized access to critical resources or services within the Kubernetes cluster.",
+    "exploit_scenario": "An attacker with access to the version control system could clone the repository containing 'scenarios/hunger-check/deployment.yaml'. They would then be able to view the sensitive value (even in its partial form) and use techniques such as brute-forcing or social engineering to discover the full secret. Once the secret is compromised, the attacker could potentially access the Kubernetes cluster, manipulate resources, or exfiltrate sensitive data, leading to a significant security breach.",
+    "fix": "Remove the sensitive value from 'scenarios/hunger-check/deployment.yaml' and store it securely using Kubernetes Secrets. Update the deployment configuration to reference the secret instead of hardcoding it directly in the YAML file. For example, create a Kubernetes Secret using 'kubectl create secret' and then modify the deployment to use 'envFrom' or 'env' to reference the secret, ensuring that sensitive information is not exposed in the deployment files."
+  }
+}
